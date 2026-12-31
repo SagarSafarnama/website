@@ -17,7 +17,15 @@ const heading = localFont({ src: "./fonts/lilita-one-latin-400-normal.woff2", va
 export const metadata: Metadata = {
   title: site.name,
   description: `${site.name}'s links and latest episodes`,
-  icons: { icon: site.photo },
+  icons: {
+    icon: [
+      "/icons/favicon.ico",
+      { url: "/icons/android-chrome-192x192.png", sizes: "192x192", type: "image/png" },
+      { url: "/icons/android-chrome-512x512.png", sizes: "512x512", type: "image/png" },
+    ],
+    shortcut: "/icons/favicon-16x16.png",
+    apple: "/icons/apple-touch-icon.png",
+  }
 };
 
 export const viewport: Viewport = { width: "device-width", initialScale: 1 };

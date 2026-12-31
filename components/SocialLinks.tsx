@@ -10,7 +10,7 @@ const networks: { key: Key; label: string; Icon: Icon; url: (u: string) => strin
   { key: "spotify", label: "Spotify", Icon: SpotifyIcon, url: (u) => `https://open.spotify.com/user/${u}` },
   { key: "facebook", label: "Facebook", Icon: FacebookIcon, url: (u) => `https://www.facebook.com/${u}` },
   { key: "instagram", label: "Instagram", Icon: InstagramIcon, url: (u) => `https://www.instagram.com/${u}` },
-  { key: "x", label: "X", Icon: XIcon, url: (u) => `https://x.com/${u}` },
+  { key: "x", label: "X (Twitter)", Icon: XIcon, url: (u) => `https://x.com/${u}` },
   { key: "threads", label: "Threads", Icon: ThreadsIcon, url: (u) => `https://www.threads.com/@${u}` },
 ];
 
