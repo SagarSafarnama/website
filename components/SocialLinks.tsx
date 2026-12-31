@@ -17,17 +17,18 @@ const networks: { key: Key; label: string; Icon: Icon; url: (u: string) => strin
 export default function SocialLinks() {
   return (
     <nav className="socials" aria-label="Social links">
-      {networks.map(({ key, label, Icon, url }) => {
-        const value = site.socials[key].trim().replace(/^@/, "");
-        if (!value) return null; // leave empty in site.json to hide
-        const href = value.startsWith("https://") ? value : url(value);
-        return (
-          <a key={key} className="wood button" href={href} target="_blank" rel="noopener noreferrer">
-            <Icon />
-            <span>{label}</span>
-          </a>
-        );
-      })}
+      <div className="social-icons">
+        {networks.map(({ key, label, Icon, url }) => {
+          const value = site.socials[key].trim().replace(/^@/, "");
+          if (!value) return null; // leave empty in site.json to hide
+          const href = value.startsWith("https://") ? value : url(value);
+          return (
+            <a key={key} href={href} target="_blank" rel="noopener noreferrer" aria-label={label} title={label}>
+              <Icon />
+            </a>
+          );
+        })}
+      </div>
       {site.email && (
         <a className="wood button" href={`mailto:${site.email}`}>
           <EmailIcon />
