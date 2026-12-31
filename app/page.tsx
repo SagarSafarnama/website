@@ -13,7 +13,7 @@ export default function Home() {
       <main>
         <header>
           {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img className="avatar" src={site.photo} alt={site.name} width={160} height={160} />
+          <img className="avatar" src={site.avatar || "/default-avatar.svg"} alt={site.name} width={160} height={160} />
           <h1>{site.name}</h1>
           <SocialLinks />
         </header>
