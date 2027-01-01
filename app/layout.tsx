@@ -20,6 +20,7 @@ export const metadata: Metadata = {
   title: { default: site.title, template: `%s · ${site.name}` },
   description: site.description,
   metadataBase: new URL(site.url),
+  verification: { google: site.googleVerification },
   openGraph: {
     type: "website",
     siteName: "Sagar Safarnama",
