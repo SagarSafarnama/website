@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import localFont from "next/font/local";
 import "./globals.css";
+import Landscape from "@/components/Landscape";
 import { site } from "@/lib/data";
 import { applySky } from "@/lib/sky";
 
@@ -13,9 +14,11 @@ const body = localFont({
   variable: "--font-body",
 });
 const heading = localFont({ src: "./fonts/lilita-one-latin-400-normal.woff2", variable: "--font-heading" });
+const chalk = localFont({ src: "./fonts/patrick-hand-latin-400-normal.woff2", variable: "--font-chalk", preload: false });
 
 export const metadata: Metadata = {
-  title: site.name,
+  // pages set only their own name, e.g. "Photo" becomes "Photo · Sagar"
+  title: { default: site.name, template: `%s · ${site.name}` },
   description: `${site.name}'s links and latest episodes`,
   icons: {
     icon: [
@@ -32,10 +35,11 @@ export const viewport: Viewport = { width: "device-width", initialScale: 1 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" className={`${body.variable} ${heading.variable}`} data-phase="day" data-orb="sun" suppressHydrationWarning>
+    <html lang="en" className={`${body.variable} ${heading.variable} ${chalk.variable}`} data-phase="day" data-orb="sun" suppressHydrationWarning>
       <body>
         {/* runs before first paint so night visitors never see a day flash */}
         <script dangerouslySetInnerHTML={{ __html: `(${applySky.toString()})()` }} />
+        <Landscape />
         {children}
       </body>
     </html>

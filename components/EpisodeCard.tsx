@@ -4,7 +4,7 @@ import { useId, useRef, type KeyboardEvent } from "react";
 import { CloseIcon, PlayIcon } from "@/components/icons";
 import Thumbnail from "@/components/Thumbnail";
 import type { Episode } from "@/lib/data";
-import { platformNames, platforms, youtubeId } from "@/lib/platforms";
+import { platformNames, platforms } from "@/lib/platforms";
 import type { ThemeName } from "@/lib/themes";
 
 const scrollKeys = ["ArrowUp", "ArrowDown", "PageUp", "PageDown", "Home", "End", " "];
@@ -17,9 +17,6 @@ export default function EpisodeCard({ episode, theme }: { episode: Episode; them
   const titleId = useId();
 
   const available = platformNames.filter((name) => episode.links[name]);
-  const videoId = youtubeId(episode.links.youtube ?? "");
-  const fromYoutube = !episode.image && videoId;
-  const image = episode.image || (videoId ? `https://i.ytimg.com/vi/${videoId}/hqdefault.jpg` : null);
   // Play the exit animation first, then really close.
   const close = () => {
     const el = dialog.current;
@@ -56,9 +53,8 @@ export default function EpisodeCard({ episode, theme }: { episode: Episode; them
   const content = (
     <>
       <span className="picture">
-        {image ? (
-          // eslint-disable-next-line @next/next/no-img-element
-          <img src={image} alt="" loading="lazy" className={fromYoutube ? "yt-thumb" : undefined} />
+        {episode.image ? (
+          <img src={episode.image} alt="" loading="lazy" />
         ) : (
           <Thumbnail theme={episode.color ?? theme} />
         )}

@@ -1,6 +1,7 @@
 {
   "name": "Sagar",
-  "avatar": "/avatar.svg",
+  "avatar": "",
+  "tagline": "Just exploring myself, one step at a time\u00a0✨",
   "socials": {
     "youtube": "SagarSafarnama",
     "spotify": "314yi5vccphkalbvocynqm6wnxlm",
@@ -9,5 +10,13 @@
     "x": "SagarSafarnama",
     "threads": "sagarsafarnama"
   },
-  "email": "sagarsafarnama@outlook.com"
+  "email": "sagarsafarnama@outlook.com",
+  "about": {
+    "title": "The Story Behind Me",
+    "paragraphs": [
+      "Life's ups and downs have taught me a little about this world.",
+      "Somewhere along the way, I found a sense of freedom. Today, I'm simply exploring myself, one step at a time.",
+      "Welcome to my safarnama."
+    ]
+  }
 }

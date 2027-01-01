@@ -1,6 +1,7 @@
 [
   {
     "title": "Episode 1: Replace with your title",
+    "image": "",
     "links": {
       "youtube": "https://www.youtube.com/",
       "spotify": "https://open.spotify.com/",
@@ -10,13 +11,15 @@
   },
   {
     "title": "Episode 2: Replace with your title",
+    "image": "",
     "links": { "youtube": "https://www.youtube.com/", "spotify": "https://open.spotify.com/" }
   },
-  { "title": "Episode 3: Replace with your title", "links": { "apple": "https://podcasts.apple.com/" } },
+  { "title": "Episode 3: Replace with your title", "image": "", "links": { "apple": "https://podcasts.apple.com/" } },
   {
     "title": "Episode 4: Replace with your title",
+    "image": "",
     "links": { "spotify": "https://open.spotify.com/", "amazon": "https://music.amazon.com/" }
   },
-  { "title": "Episode 5: Replace with your title", "links": { "spotify": "https://open.spotify.com/" } },
-  { "title": "Episode 6: Replace with your title", "links": { "podcast": "https://example.com/" } }
+  { "title": "Episode 5: Replace with your title", "image": "", "links": { "spotify": "https://open.spotify.com/" } },
+  { "title": "Episode 6: Replace with your title", "image": "", "links": { "podcast": "https://example.com/" } }
 ]

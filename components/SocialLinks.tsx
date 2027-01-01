@@ -1,6 +1,5 @@
-import {
-  EmailIcon, FacebookIcon, InstagramIcon, SpotifyIcon, ThreadsIcon, XIcon, YouTubeIcon, type Icon,
-} from "@/components/icons";
+import EmailButton from "@/components/EmailButton";
+import { FacebookIcon, InstagramIcon, SpotifyIcon, ThreadsIcon, XIcon, YouTubeIcon, type Icon } from "@/components/icons";
 import { site } from "@/lib/data";
 
 type Key = keyof typeof site.socials;
@@ -29,12 +28,7 @@ export default function SocialLinks() {
           );
         })}
       </div>
-      {site.email && (
-        <a className="wood button" href={`mailto:${site.email}`}>
-          <EmailIcon />
-          <span>Send Me an Email</span>
-        </a>
-      )}
+      {site.email && <EmailButton email={site.email} />}
     </nav>
   );
 }

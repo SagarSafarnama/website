@@ -12,8 +12,3 @@ export const platforms = {
 export type Platform = keyof typeof platforms;
 
 export const platformNames = Object.keys(platforms) as Platform[];
-
-export function youtubeId(url: string): string | null {
-  const match = url.match(/(?:youtu\.be\/|[?&]v=|\/shorts\/|\/live\/|\/embed\/)([\w-]{11})/);
-  return match ? match[1] : null;
-}
