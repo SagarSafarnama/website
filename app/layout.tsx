@@ -17,9 +17,17 @@ const heading = localFont({ src: "./fonts/lilita-one-latin-400-normal.woff2", va
 const chalk = localFont({ src: "./fonts/patrick-hand-latin-400-normal.woff2", variable: "--font-chalk", preload: false });
 
 export const metadata: Metadata = {
-  // pages set only their own name, e.g. "Photo" becomes "Photo · Sagar"
-  title: { default: site.name, template: `%s · ${site.name}` },
-  description: `${site.name}'s links and latest episodes`,
+  title: { default: site.title, template: `%s · ${site.name}` },
+  description: site.description,
+  metadataBase: new URL(site.url),
+  openGraph: {
+    type: "website",
+    siteName: "Sagar Safarnama",
+    title: site.title,
+    description: site.description,
+    images: ["/icons/android-chrome-512x512.png"],
+  },
+  twitter: { card: "summary" },
   icons: {
     icon: [
       "/favicon.ico",
