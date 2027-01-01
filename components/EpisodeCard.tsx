@@ -53,11 +53,8 @@ export default function EpisodeCard({ episode, theme }: { episode: Episode; them
   const content = (
     <>
       <span className="picture">
-        {episode.image ? (
-          <img src={episode.image} alt="" loading="lazy" />
-        ) : (
-          <Thumbnail theme={episode.color ?? theme} />
-        )}
+        <Thumbnail theme={episode.color ?? theme} />
+        {episode.image && <span className="cover" style={{ backgroundImage: `url("${episode.image}")` }} />}
         <span className="play" aria-hidden>
           <PlayIcon />
         </span>

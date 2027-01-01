@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import Avatar from "@/components/Avatar";
+import Avatar, { AvatarArt } from "@/components/Avatar";
 import BackButton from "@/components/BackButton";
 import { DownloadIcon } from "@/components/icons";
 import { site } from "@/lib/data";
@@ -16,7 +16,10 @@ export default function PhotoPage() {
       {site.avatar ? (
         <>
           <div className="wood photo-frame">
-            <img src={site.avatar} alt={site.name} />
+            <div className="photo-stack" role="img" aria-label={site.name}>
+            <AvatarArt />
+            <img src={site.avatar} alt="" />
+          </div>
           </div>
           <a className="wood button" href={site.avatar} download={`${site.name}.${extension}`}>
             <DownloadIcon />

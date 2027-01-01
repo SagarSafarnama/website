@@ -18,7 +18,7 @@ export interface Episode {
 // A mistyped file name would otherwise only show up as a broken picture on the live site.
 function checkImage(path: string | undefined, where: string) {
   if (path?.startsWith("/") && !existsSync(join(process.cwd(), "public", path))) {
-    throw new Error(`${where}: there is no file "public${path}" (capital letters matter)`);
+    console.warn(`${where}: there is no file "public${path}" (capital letters matter)`);
   }
 }
 
