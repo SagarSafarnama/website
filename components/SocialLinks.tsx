@@ -32,7 +32,7 @@ export default function SocialLinks() {
       {site.email && (
         <a className="wood button" href={`mailto:${site.email}`}>
           <EmailIcon />
-          <span>Email</span>
+          <span>Send Me an Email</span>
         </a>
       )}
     </nav>
