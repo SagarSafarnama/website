@@ -401,6 +401,7 @@ button.frame { font: inherit; color: #fff4dc; cursor: pointer; width: 100%; }
 .badge.apple { background: #9933cc; }
 .badge.amazon { background: #1f6feb; }
 .badge.podcast { background: #e8772e; }
+.badge.more { background: #4a2a12; font-size: 15px; font-weight: 600; }
 
 /* ---------- popup ---------- */
 .popup {
@@ -477,6 +478,7 @@ button.frame { font: inherit; color: #fff4dc; cursor: pointer; width: 100%; }
   a, button, button.frame, .close { cursor: default; }
   .badges { right: 5px; bottom: 5px; gap: 3px; }
   .picture .badge { width: 28px; height: 28px; font-size: 14px; border-width: 1px; }
+  .picture .badge.more { font-size: 12px; }
 }
 
 /* ---------- touch: animate cards while pressed ---------- */

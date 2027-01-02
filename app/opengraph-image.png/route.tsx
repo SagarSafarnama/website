@@ -23,7 +23,7 @@ export async function GET() {
   const [heading, body, flower] = await Promise.all([
     file("app/fonts/lilita-one-latin-400-normal.ttf"),
     file("app/fonts/fredoka-latin-600-normal.ttf"),
-    file("public/icons/icon.svg"),
+    file("app/icon.svg"),
   ]);
   const tagline = plain(site.tagline);
 

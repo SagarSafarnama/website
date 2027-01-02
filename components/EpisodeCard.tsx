@@ -17,6 +17,8 @@ export default function EpisodeCard({ episode, theme }: { episode: Episode; them
   const titleId = useId();
 
   const available = platformNames.filter((name) => episode.links[name]);
+  // the card has room for two icons; the popup lists them all
+  const hidden = available.slice(2);
   // Play the exit animation first, then really close.
   const close = () => {
     const el = dialog.current;
@@ -59,7 +61,7 @@ export default function EpisodeCard({ episode, theme }: { episode: Episode; them
           <PlayIcon />
         </span>
         <span className="badges">
-          {available.map((name) => {
+          {available.slice(0, 2).map((name) => {
             const { Icon, label } = platforms[name];
             return (
               <span key={name} className={`badge ${name}`} title={label}>
@@ -67,6 +69,11 @@ export default function EpisodeCard({ episode, theme }: { episode: Episode; them
               </span>
             );
           })}
+          {hidden.length > 0 && (
+            <span className="badge more" title={hidden.map((name) => platforms[name].label).join(", ")}>
+              +{hidden.length}
+            </span>
+          )}
         </span>
       </span>
       <span className="caption">{episode.title}</span>
