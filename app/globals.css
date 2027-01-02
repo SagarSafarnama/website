@@ -62,6 +62,7 @@ body {
 
 .cloud {
   position: absolute;
+  left: 0;
   width: 170px;
   height: 46px;
   border-radius: 50px;
@@ -93,7 +94,9 @@ header { display: flex; flex-direction: column; align-items: center; gap: 18px; 
 .avatar svg { position: absolute; inset: 0; width: 100%; height: 100%; }
 .cover { position: absolute; inset: 0; background: center / cover no-repeat; }
 .avatar-link { display: block; border-radius: 50%; transition: transform 0.18s; }
-.avatar-link:hover { transform: scale(1.05); }
+@media (hover: hover) {
+  .avatar-link:hover { transform: scale(1.05); }
+}
 .avatar-link .avatar { display: block; }
 h1,
 .sign h2 {
@@ -151,7 +154,9 @@ h1 {
   filter: drop-shadow(0 2px 3px rgb(0 0 0 / 0.45));
   transition: transform 0.18s;
 }
-.social-icons a:hover { transform: translateY(-3px) scale(1.12); }
+@media (hover: hover) {
+  .social-icons a:hover { transform: translateY(-3px) scale(1.12); }
+}
 .social-icons a:active { transform: scale(0.95); }
 .button {
   display: inline-flex;
@@ -167,8 +172,10 @@ h1 {
 }
 .button::before { left: 7px; top: calc(50% - 3.5px); }
 .button::after { right: 7px; top: calc(50% - 3.5px); }
-.button:hover,
-.back:hover { transform: translateY(-2px); filter: brightness(1.1); }
+@media (hover: hover) {
+  .button:hover,
+  .back:hover { transform: translateY(-2px); filter: brightness(1.1); }
+}
 .button:active,
 .back:active {
   transform: translateY(5px);
@@ -223,7 +230,9 @@ h1 {
 .frame { display: flex; flex-direction: column; padding: 16px 16px 8px; border-radius: 12px; }
 .frame::before { left: 5px; top: 5px; }
 .frame::after { right: 5px; top: 5px; }
-.frame:hover { transform: translateY(-8px) rotate(-1deg); }
+@media (hover: hover) {
+  .frame:hover { transform: translateY(-8px) rotate(-1deg); }
+}
 
 .picture {
   position: relative;
@@ -238,8 +247,10 @@ h1 {
 }
 .picture .cover,
 .thumbnail { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: scale 0.35s; }
-.frame:hover .picture .cover,
-.frame:hover .thumbnail { scale: 1.08; }
+@media (hover: hover) {
+  .frame:hover .picture .cover,
+  .frame:hover .thumbnail { scale: 1.08; }
+}
 
 .play {
   position: absolute;
@@ -255,8 +266,10 @@ h1 {
   opacity: 0;
   transition: opacity 0.2s;
 }
-.frame:hover .play,
 .frame:focus-visible .play { opacity: 1; }
+@media (hover: hover) {
+  .frame:hover .play { opacity: 1; }
+}
 
 .caption {
   display: -webkit-box;
@@ -272,7 +285,8 @@ h1 {
   text-shadow: var(--engraved);
 }
 
-a:focus-visible { outline: 4px solid #fff; outline-offset: 5px; }
+a:focus-visible,
+button:focus-visible { outline: 4px solid #fff; outline-offset: 5px; }
 .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
 
 /* ---------- photo page ---------- */
@@ -359,12 +373,12 @@ footer { margin-top: 56px; text-align: center; font-weight: 600; text-shadow: 0 
 }
 
 @keyframes twinkle { 50% { opacity: 0.25; } }
-@keyframes drift { from { left: -220px; } to { left: 110%; } }
+@keyframes drift { from { translate: -220px 0; } to { translate: 110vw 0; } }
 
-/* @media (prefers-reduced-motion: reduce) {
+@media (prefers-reduced-motion: reduce) {
   *, *::before { animation-play-state: paused !important; transition: none !important; }
   .popup[open], .popup[open]::backdrop { animation: none !important; }
-} */
+}
 
 /* ---------- card as button, platform badges ---------- */
 button.frame { font: inherit; color: #fff4dc; cursor: pointer; width: 100%; }
@@ -430,7 +444,9 @@ button.frame { font: inherit; color: #fff4dc; cursor: pointer; width: 100%; }
   box-shadow: 0 4px 0 #4a2a12;
   transition: transform 0.15s;
 }
-.option:hover { transform: translateY(-2px); }
+@media (hover: hover) {
+  .option:hover { transform: translateY(-2px); }
+}
 .close {
   z-index: 1;
   position: absolute;

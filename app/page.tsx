@@ -3,6 +3,7 @@ import About from "@/components/About";
 import Avatar from "@/components/Avatar";
 import EpisodeCard from "@/components/EpisodeCard";
 import SocialLinks from "@/components/SocialLinks";
+import Year from "@/components/Year";
 import { episodes, site } from "@/lib/data";
 import { themes, type ThemeName } from "@/lib/themes";
 import type { Metadata } from "next";
@@ -52,7 +53,9 @@ export default function Home() {
 
       <About />
 
-      <footer>© {new Date().getFullYear()} {site.name}. All rights reserved.</footer>
+      <footer>
+        © <Year built={new Date().getFullYear()} /> {site.name}. All rights reserved.
+      </footer>
     </main>
   );
 }
