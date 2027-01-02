@@ -478,3 +478,15 @@ button.frame { font: inherit; color: #fff4dc; cursor: pointer; width: 100%; }
   .badges { right: 5px; bottom: 5px; gap: 3px; }
   .picture .badge { width: 28px; height: 28px; font-size: 14px; border-width: 1px; }
 }
+
+/* ---------- touch: animate cards while pressed ---------- */
+@media (hover: none) {
+  .frame:active {
+    transform: scale(0.95) rotate(-1deg);
+    filter: brightness(1.1);
+    transition-duration: 0.08s;
+  }
+  .frame:active .thumbnail,
+  .frame:active .picture .cover { scale: 1.08; }
+  .frame:active .play { opacity: 1; }
+}
